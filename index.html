@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en" data-type="a" data-text="a" data-earth="pale" data-photo="faint">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Sound journeys with gongs, handpan and singing bowls, and yoga with Tea Kulaš. In Athens, and further if you invite us. We bring the instruments to you.">
+<meta name="theme-color" content="#f5f1ea">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon-32.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pale Blue Dot">
+<meta property="og:title" content="Pale Blue Dot · Cosmic sounds and yoga in Athens">
+<meta property="og:description" content="Sound journeys and yoga with live music. We bring the instruments to you.">
+<meta property="og:url" content="https://palebluedot.gr/">
+<meta property="og:image" content="https://palebluedot.gr/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>Pale Blue Dot · Sound journeys and yoga in Athens</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f5f1ea;--ink:#14213d;--soft:#56617a;--dot:#2f55c8;--field:#b9cbe3;--fieldink:#0f1a33;--night:#07080b;--gut:max(6vw,20px);--max:1320px}
+[data-type=a]{--disp:"Cormorant Garamond",Garamond,"Times New Roman",serif;--dw:300;--k:1.12;--ls:-.01em}
+[data-type=b]{--disp:"Instrument Serif",Didot,"Times New Roman",serif;--dw:400;--k:1.08;--ls:-.015em}
+[data-text=a]{--body:Newsreader,Georgia,serif;--bs:19px}
+[data-text=b]{--body:Questrial,"Avenir Next",sans-serif;--bs:17.5px}
+[data-text=c]{--body:Karla,"Helvetica Neue",sans-serif;--bs:17.5px}
+[data-type=c]{--disp:Jost,Futura,"Avenir Next",sans-serif;--dw:300;--k:.86;--ls:-.025em}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--bs)/1.65 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.big{font-family:var(--disp);font-weight:var(--dw);letter-spacing:var(--ls);margin:0;text-wrap:balance}
+em{font-style:italic}
+[data-type=c] em{font-style:normal;color:var(--dot)}
+p{margin:0}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:2px solid var(--dot);outline-offset:4px}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gut)}
+.tag{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--soft);margin-bottom:clamp(22px,3vw,40px)}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--dot);box-shadow:0 0 12px var(--dot)}
+h2{font-size:calc(clamp(42px,6.2vw,104px)*var(--k));line-height:1}
+h3{font-size:calc(clamp(28px,2.6vw,42px)*var(--k));line-height:1.08}
+.soft{color:var(--soft)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 28px;border-radius:99px;text-decoration:none;font-weight:500;font-size:16px;background:var(--ink);color:var(--bg);transition:background .25s,color .25s}
+.btn:hover{background:var(--dot)}
+.btn.ghost{background:#14213d10;color:var(--ink)}
+.btn.ghost:hover{background:#14213d1f}
+#stage .btn{background:#f1f0ec;color:#0b1020}#stage .btn:hover{background:#b9cbe3}#stage .btn.ghost{background:#ffffff1a;color:#f1f0ec}#stage .btn.ghost:hover{background:#ffffff30}
+.go{display:flex;flex-wrap:wrap;gap:12px}
+canvas{display:block}
+
+/* top bar */
+header{position:fixed;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px var(--gut);transition:background .4s,padding .4s}
+header.solid{padding-block:12px}
+header{color:#f1f0ec}header.solid{background:#f5f1eaeb;color:var(--ink)}
+.brand{display:flex;align-items:center;gap:16px;font-family:var(--disp);font-weight:var(--dw);font-size:calc(31px*var(--k));text-decoration:none;letter-spacing:0;line-height:1}
+.brand img{width:62px;height:62px;border-radius:50%;box-shadow:0 2px 18px #0b16304d;transition:width .4s,height .4s}
+header.solid .brand img{width:50px;height:50px}
+nav{display:flex;gap:clamp(22px,2.6vw,40px);font-size:17px}
+nav a{text-decoration:none;opacity:.85}
+nav a:hover{opacity:1;color:var(--dot)}
+
+/* 1 the dot */
+#hero{position:relative;height:380svh}
+#stage{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;background:var(--night);color:#f1f0ec}
+#stage em{color:#b9cbe3}
+#space{position:absolute;inset:0;width:100%;height:100%}
+.layer{position:absolute;left:var(--gut);right:var(--gut);pointer-events:none}
+.layer a{pointer-events:auto}
+#lead{bottom:clamp(80px,12vh,140px);max-width:min(1000px,100%)}
+#lead h1{font-size:calc(clamp(48px,7.4vw,128px)*var(--k));line-height:.98;max-width:9.5em}
+#lead p{font-size:clamp(17px,1.4vw,20px);margin:28px 0 34px;max-width:36ch;color:#d9dad6}
+#why{top:50%;transform:translateY(-50%);max-width:min(620px,52vw);opacity:0}
+#why h2{font-size:calc(clamp(38px,4.6vw,76px)*var(--k));margin-bottom:28px}
+#why p{font-size:clamp(17px,1.35vw,20px);color:#d6d8d6;max-width:40ch}
+#why p+p{margin-top:16px}
+#home{text-align:center;opacity:0;text-shadow:0 1px 18px #000c}
+#home{top:12%}#home blockquote{margin:0 auto;max-width:min(36em,100%)}
+#home p{font-family:var(--disp);font-weight:var(--dw);font-style:italic;font-size:calc(clamp(21px,2.1vw,34px)*var(--k));line-height:1.28;letter-spacing:0;text-wrap:balance}
+[data-type=c] #home p{font-style:normal}
+#home cite{display:block;margin-top:22px;font-style:normal;font-size:15px;color:#d3d8e2}
+#cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font-size:14px;color:var(--soft);pointer-events:none}
+
+/* 2 offer */
+.sec{padding-block:clamp(96px,14vw,220px)}
+.intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px 7vw;align-items:end;margin-bottom:clamp(64px,8vw,120px)}
+.intro p{font-size:clamp(18px,1.5vw,22px);color:var(--ink);max-width:34ch}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,64px)}
+.duo figure{margin:0}
+.duo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.duo figure:nth-child(2){margin-top:clamp(0px,12vw,180px)}
+.duo h3{margin:28px 0 12px}
+.duo p,.trio p{color:var(--soft);max-width:40ch}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px clamp(28px,4vw,64px);margin-top:clamp(80px,10vw,150px)}
+.trio h3{margin-bottom:14px}
+
+/* photos */
+.bleed{position:relative;height:min(92svh,980px);overflow:hidden}
+.bleed img{width:100%;height:100%;object-fit:cover}
+.bleed figcaption{position:absolute;left:var(--gut);bottom:28px;font-size:14px;color:#ffffffc0}
+
+/* 3 the handpan */
+#journey .grid{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:40px 4vw;align-items:center}
+#journey .big{font-size:calc(clamp(26px,2.5vw,40px)*var(--k));line-height:1.25;margin:0 0 28px}
+#journey .note{color:var(--soft);max-width:46ch}
+#plate-box{position:relative;aspect-ratio:1/1;width:100%;max-width:900px;justify-self:end;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#plate{position:absolute;inset:0;width:100%;height:100%}
+.nt{position:absolute;transform:translate(-50%,-50%);font-size:13px;color:var(--ink);opacity:.45;pointer-events:none;transition:opacity .25s,color .25s;font-variant-numeric:tabular-nums}
+.nt.on{opacity:1;color:var(--dot)}
+.howto{display:flex;align-items:center;gap:10px;margin-top:32px;font-size:15px;color:var(--ink)}
+.howto::before{content:"";flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--dot);box-shadow:inset 0 0 0 9px var(--bg),inset 0 0 0 14px var(--dot)}
+
+/* 4 new in Athens */
+.field{background:var(--field);color:var(--fieldink)}
+/* faint photos under the section backgrounds (preview switch: Off / Faint / More) */
+.sec[data-bg]{position:relative;z-index:0}
+.sec[data-bg]:not(.field){background:var(--bg)}
+.sec[data-bg]::before{content:"";position:absolute;inset:0 0 auto 0;height:min(100%,max(100svh,64vw));z-index:-1;pointer-events:none;background:var(--ph) center/cover no-repeat;filter:grayscale(.45);mix-blend-mode:multiply;opacity:.1;transition:opacity .5s;
+ -webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
+[data-photo=more] .sec[data-bg]::before{opacity:.22}
+[data-photo=off] .sec[data-bg]::before{display:none}
+#offer{--ph:url(img/bg-offer.jpg)}#journey{--ph:url(img/bg-journey.jpg)}#studios{--ph:url(img/bg-studios.jpg)}
+#plate{mix-blend-mode:multiply}
+.field em{color:inherit}.field .tag{color:#0b162099}.field .tag::before{background:#0b1620;box-shadow:none}
+.athens{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 6vw;align-items:center}
+.athens p{font-size:clamp(18px,1.5vw,22px);max-width:36ch;margin-top:36px}
+.athens img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:68% 50%;border-radius:4px}
+
+/* 5 studios */
+.studio{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px 6vw;align-items:start}
+.studio img{width:100%;border-radius:4px;margin-top:clamp(36px,5vw,64px)}
+ul.dots{list-style:none;padding:0;margin:0 0 44px}
+ul.dots li{position:relative;padding:0 0 0 30px;margin:0 0 20px;font-size:clamp(17px,1.35vw,20px)}
+ul.dots li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--dot)}
+
+/* 6 who */
+.who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px clamp(28px,5vw,80px);margin-top:clamp(48px,6vw,90px)}
+.who img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:4px;margin-bottom:26px}
+.who h3{margin-bottom:10px}
+.who p{color:var(--soft);max-width:44ch}
+.who a{display:inline-block;margin-top:14px;font-size:15px;color:var(--ink);text-underline-offset:5px}
+.who a:hover{color:var(--dot)}
+
+/* 7 the gong */
+#contact{position:relative;min-height:100svh;overflow:hidden;background:#0b1528;color:#f3eee6}
+#contact em{color:#b9cbe3}
+#gong{position:absolute;left:0;top:0;width:100%;height:100svh;min-height:680px;cursor:pointer;touch-action:pan-y;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+#contact .wrap{position:relative;width:100%;pointer-events:none}
+#contact .wrap a,#contact form{pointer-events:auto}
+#contact h2{max-width:8em;font-size:calc(clamp(40px,5vw,84px)*var(--k))}
+#contact .sec-in{padding-block:clamp(110px,13vh,160px) 0}
+.ask{display:grid;gap:36px;max-width:600px;margin:56px 0 0}
+.ask fieldset{border:0;margin:0;padding:0;min-width:0}
+.ask legend,.ask label span{display:block;padding:0;font-size:13px;letter-spacing:.02em;color:#ddd7cdb0;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:inherit;font-size:15px;line-height:1.2;color:#f3eee6;background:#ffffff0d;border:1px solid #ddd7cd40;border-radius:99px;padding:9px 15px;cursor:pointer;transition:background .2s,color .2s}
+.chips button:hover{background:#ffffff1f}
+.chips [aria-pressed=true]{background:#f3eee6;color:#0b1528;border-color:#f3eee6}
+.row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.6fr) minmax(0,1.3fr);gap:22px}
+.row.two{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,.8fr)}
+.ask textarea{width:100%;font:inherit;font-size:18px;line-height:1.5;color:#f3eee6;background:transparent;border:0;border-bottom:1px solid #ddd7cd55;border-radius:0;padding:6px 0 9px;outline:0;resize:vertical;min-height:2.6em}
+.ask textarea:focus{border-bottom-color:#b9cbe3}
+.ask [aria-invalid=true]{border-bottom-color:#f2b8a8}
+.ask .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.thanks{max-width:560px;margin-top:56px}
+.thanks h3{font-size:calc(clamp(30px,3vw,48px)*var(--k));margin-bottom:16px}
+.thanks p{font-size:19px;color:#ddd7cd}
+.thanks .ask-link{margin-top:26px;font:inherit;font-size:16px;color:#f3eee6;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.thanks small{display:block;margin-top:14px;font-size:14px;color:#ddd7cd90}
+.ask input,.ask select{width:100%;font:inherit;font-size:18px;color:#f3eee6;background:transparent;border:0;border-bottom:1px solid #ddd7cd55;border-radius:0;padding:6px 0 9px;outline:0;-webkit-appearance:none;appearance:none}
+.ask select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23dbe3ee' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 2px center;cursor:pointer}
+.ask select option{background:#0b1528;color:#f3eee6}
+.ask input::placeholder{color:#ddd7cd66}
+.ask input:focus,.ask select:focus{border-bottom-color:#b9cbe3}
+.send{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.send{margin-top:8px}
+.priv{margin:16px 0 0;font-size:13px;color:#ddd7cd99}
+.send small{font-size:15px;color:#ddd7cdb0;max-width:34ch}
+.send small.warn{color:#f6cbbf}
+#contact .btn[disabled]{opacity:.6;cursor:progress}
+#contact .btn{border:0;cursor:pointer;font-family:inherit;background:#f3eee6;color:#0b1528}
+#contact .btn:hover{background:#b9cbe3}
+#contact .btn::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid currentColor;box-shadow:inset 0 0 0 3px #f3eee6,inset 0 0 0 9px currentColor}
+#contact .btn:hover::before{box-shadow:inset 0 0 0 3px #b9cbe3,inset 0 0 0 9px currentColor}
+/* the When calendar: a day, a few days or a month */
+.when{position:relative;min-width:0}
+.ask input[readonly]{cursor:pointer;text-overflow:ellipsis;padding-right:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23ddd7cd' stroke-width='1.2'%3E%3Crect x='1.5' y='3' width='13' height='11.5' rx='2'/%3E%3Cpath d='M1.5 6.5h13M5 1v3.5M11 1v3.5'/%3E%3C/svg%3E") no-repeat right 2px center}
+.cal{position:absolute;z-index:6;top:calc(100% + 12px);right:0;width:min(344px,calc(100vw - 2*var(--gut)));padding:14px 14px 10px;border-radius:18px;background:#0e1a31f4;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid #ddd7cd2e;box-shadow:0 24px 70px #000b;color:#f3eee6;font-size:15px;line-height:1.2}
+.cal button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;border-radius:99px}
+.cal button:disabled{opacity:.25;cursor:default}
+.cal button:focus-visible{outline:1.5px solid #b9cbe3;outline-offset:1px}
+.cal-modes{display:flex;gap:3px;padding:3px;border-radius:99px;background:#ffffff0f;margin-bottom:12px}
+.cal-modes button{flex:1;padding:8px 0;font-size:14px;color:#ddd7cd}
+.cal-modes button:hover{color:#f3eee6}
+.cal-modes button[aria-pressed=true]{background:#f3eee6;color:#0b1528}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin:2px 0 6px}
+.cal-head b{font-family:var(--disp);font-weight:var(--dw);font-size:calc(22px*var(--k));letter-spacing:var(--ls)}
+.cal-nav{width:38px;height:38px;font-size:24px!important;line-height:1}
+.cal-nav:hover:not(:disabled),.cal-months button:hover:not(:disabled):not([aria-pressed=true]){background:#ffffff17}
+.cal-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:3px}
+.cal-days i{font-style:normal;font-size:12px;color:#ddd7cd88;text-align:center;padding:2px 0 6px}
+.cal-days button{height:40px;font-variant-numeric:tabular-nums}
+.cal-days button:hover:not(:disabled):not(.sel){background:#ffffff1a}
+.cal-days .today{text-decoration:underline;text-decoration-color:#b9cbe3;text-underline-offset:5px}
+.cal-days .mid{background:#ffffff17;border-radius:0}
+.cal-days .start{border-radius:99px 0 0 99px}
+.cal-days .end{border-radius:0 99px 99px 0;background:#ffffff2a}
+.cal-days .sel{background:#f3eee6;color:#0b1528}
+.cal-months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:4px 0 2px}
+.cal-months button{height:46px}
+.cal-months [aria-pressed=true]{background:#f3eee6;color:#0b1528}
+.cal-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;padding-top:9px;border-top:1px solid #ddd7cd22}
+.cal-foot small{font-size:13px;color:#ddd7cdaa}
+.cal-foot button{font-size:13px;color:#ddd7cd;text-decoration:underline;text-underline-offset:4px;padding:4px 2px}
+/* our details, well below the form */
+.reach{position:relative;margin-top:clamp(150px,16vw,240px);padding-bottom:clamp(90px,10vw,140px)}
+.reach-grid{display:grid;grid-template-columns:repeat(4,max-content);justify-content:space-between;gap:44px clamp(24px,3vw,48px)}
+.reach-grid span{display:block;font-size:13px;letter-spacing:.02em;color:#ddd7cdb0;margin-bottom:12px}
+.reach-grid a{font-family:var(--disp);font-weight:var(--dw);font-size:calc(clamp(22px,1.8vw,29px)*var(--k));line-height:1.2;text-decoration:none;white-space:nowrap}
+.reach-grid a:hover{color:#b9cbe3}
+@media(max-width:1280px){.reach-grid{grid-template-columns:repeat(2,max-content);column-gap:clamp(48px,8vw,120px)}}
+#strike{position:absolute;right:var(--gut);top:calc(max(100svh,680px) - 90px);font-size:14px;color:#ddd7cdb0;pointer-events:none}
+footer{padding:28px var(--gut) 110px;font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:8px 28px}
+
+/* the Earth points at Athens */
+#here{position:absolute;left:0;top:0;opacity:0;pointer-events:none;z-index:2}
+#here.on a{pointer-events:auto}
+#here i{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #ffffff30,0 0 20px 7px #8fb6ff}
+#here i::after{content:"";position:absolute;inset:-20px;border:1.5px solid #e4eeff;border-radius:50%;animation:ping 2.6s ease-out infinite}
+@keyframes ping{from{transform:scale(.25);opacity:1}to{transform:scale(1.5);opacity:0}}
+#here p{position:absolute;left:34px;top:-30px;width:max-content;max-width:360px;padding:15px 22px 17px;border-radius:14px;background:#08101fd0;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 12px 40px #0008;font-size:19px;line-height:1.4;color:#fff}
+#here strong{display:block;margin-bottom:4px;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#b9cbe3}
+#here.below p{left:0;top:34px;transform:translateX(-50%);text-align:center;max-width:84vw}
+#here a{display:inline-block;margin-top:10px;font-size:17px;color:#fff;text-decoration-color:#b9cbe3;text-underline-offset:6px}
+#here a:hover{color:#b9cbe3}
+/* small links from the pictures and offers to the form */
+.ask-link{display:inline-block;margin-top:14px;font-size:15px;color:var(--ink);text-underline-offset:5px}
+.ask-link:hover{color:var(--dot)}
+.plays{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:26px}
+.plays .ask-link{margin:0}
+#tour[aria-pressed=true]{background:var(--dot)}
+
+/* preview controls, not part of the site */
+
+
+
+
+
+
+@media(max-width:820px){
+ nav{display:none}
+ .intro,.athens,.studio,#journey .grid{grid-template-columns:minmax(0,1fr)}
+ .duo{gap:24px}.duo figure:nth-child(2){margin-top:64px}
+ .trio,.who{grid-template-columns:minmax(0,1fr)}
+ #why{max-width:none;top:auto;bottom:12%;transform:none}
+ #plate-box{justify-self:center}
+ .row,.row.two{grid-template-columns:minmax(0,1fr)}
+ .cal{left:0;right:auto}
+ #contact{display:block}#contact .sec-in{padding-block:96vw 0}
+ .reach-grid{grid-template-columns:minmax(0,1fr);gap:30px}
+ #gong{min-height:0;height:115vw;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+ #strike{top:calc(115vw * .84);bottom:auto}
+ 
+}
+@media(prefers-reduced-motion:reduce){#hero{height:auto}#stage{position:relative}#why,#home{display:none}}
+</style>
+</head>
+<body>
+<header id="top"><a class="brand" href="#hero"><img src="img/logo.png" alt="" width="62" height="62">Pale Blue Dot</a>
+  <nav><a href="#offer">What we offer</a><a href="#journey">Sound journeys</a><a href="#studios">For studios</a><a href="#who">Who we are</a><a href="#contact">Contact</a></nav></header>
+
+<section id="hero"><div id="stage">
+  <canvas id="space" aria-hidden="true"></canvas>
+  <div class="layer" id="lead">
+    <h1>Yoga and sound journeys in Athens, <em>in English</em></h1>
+    <p>Yoga classes, live handpan, gongs and singing bowls. We come to your studio, hotel, office or home.</p>
+    <div class="go"><a class="btn" href="#contact">Write to us</a><a class="btn ghost" href="tel:+306936154112">Call +30 693 615 4112</a></div>
+  </div>
+  <div class="layer" id="why">
+    <h2>Why Pale Blue Dot</h2>
+    <p>Pale Blue Dot was founded by Tea and Christos in 2023. The name is a tribute to Carl Sagan's immortal work on Earth and our Universe, and his famous quote about Earth.</p>
+  </div>
+  <div class="layer" id="home"><blockquote><p>To my mind, there is perhaps no better demonstration of the folly of human conceits than this distant image of our tiny world. To me, it underscores our responsibility to deal more kindly and compassionately with one another and to preserve and cherish that pale blue dot, the only home we've ever known.</p><cite>Carl Sagan</cite></blockquote></div>
+  <div id="here"><i></i><p><strong>Athens</strong>We're based here, and we come to you.<br><a href="#contact" data-focus="where">Tell us where →</a></p></div>
+  <p id="cue">Scroll</p>
+</div></section>
+
+<section class="sec" id="offer" data-bg><div class="wrap">
+  <div class="intro"><div><p class="tag">What we offer</p><h2>Yoga, live music and <em>deep rest</em></h2></div>
+  <p>We bring the instruments and come to you. Sound journeys and meditation in English, Greek, Croatian or German; yoga in English or Croatian.</p></div>
+  <div class="duo">
+    <figure><img width="933" height="1400" src="img/tea-yoga-studio.jpg" alt="Tea in tree pose in a studio, between two gongs" loading="lazy"><h3>Yoga classes with Tea</h3><p>Tea is a certified yoga teacher and teaches vinyasa and hatha yoga. Book her for a single class, a regular weekly class or private lessons.</p><a class="ask-link" href="#contact" data-what="Yoga class">Ask about this</a></figure>
+    <figure><img width="933" height="1400" src="img/christos-handpan.jpg" alt="Christos playing the handpan" loading="lazy"><h3>Yoga with live handpan</h3><p>Tea teaches, Christos plays. The music is live, so it follows the class: it builds when you move and softens when you rest.</p><a class="ask-link" href="#contact" data-what="Yoga with live handpan">Ask about this</a></figure>
+  </div>
+  <div class="trio">
+    <div><h3>Sound journeys</h3><p>About an hour of live gongs, singing bowls and handpan, for up to 20 people. We also guide meditation, yoga nidra, chakra balancing, inner child and shamanic journeys.</p><a class="ask-link" href="#contact" data-what="Sound journey">Ask about this</a></div>
+    <div><h3>Private sessions</h3><p>Yoga, sound or both, for one person, a couple or a few friends, at your place.</p><a class="ask-link" href="#contact" data-what="Private session">Ask about this</a></div>
+    <div><h3>Hotels, retreats and company events</h3><p>A morning class for your guests, a sound journey at sunset, or a quiet hour for a team that rarely gets one. We can add to your spa or wellness programme, or plan a three-day retreat with you.</p><a class="ask-link" href="#contact" data-what="Hotel, retreat or company event">Ask about this</a></div>
+  </div>
+</div></section>
+
+<figure class="bleed" style="margin:0"><img width="2000" height="1500" src="img/meteora.jpg" alt="Tea with a singing bowl on a rock at Meteora" loading="lazy"><figcaption>Meteora</figcaption></figure>
+
+<section class="sec" id="journey" data-bg><div class="wrap grid">
+  <div>
+    <p class="tag">Sound journeys</p>
+    <h2 style="margin-bottom:40px">Lie down and <em>listen</em></h2>
+    <p class="big">You close your eyes. We play live for about an hour. There is nothing to learn and nothing to do.</p>
+    <p class="note">No experience needed. If you're pregnant, have a health condition or are sensitive to sound, tell us beforehand.</p>
+    <p class="howto">Tap the plate. Each tone field plays one note of an F low pygmy handpan.</p>
+    <div class="plays"><button class="btn" id="tour" type="button" aria-pressed="false">Play a one-minute journey</button><a class="ask-link" href="#contact" data-what="Sound journey">Book the full hour</a></div>
+  </div>
+  <div id="plate-box" role="group" aria-label="A plate of sand that plays handpan notes"><canvas id="plate"></canvas></div>
+</div></section>
+
+<section class="sec field" data-bg style="--ph:url(img/bg-drum.jpg)"><div class="wrap athens">
+  <div><p class="tag">New in Athens?</p><h2>So was <em>Tea</em></h2>
+  <p>Tea moved here from Croatia and knows what it's like to look for a class you can follow. Our classes and sound journeys can be held entirely in English, so nobody has to guess what comes next. Bring your colleagues, your neighbours or your language class.</p></div>
+  <img width="1400" height="933" src="img/tea-bowls.jpg" alt="Tea playing a row of coloured crystal singing bowls on the beach" loading="lazy">
+</div></section>
+
+<section class="sec" id="studios" data-bg><div class="wrap studio">
+  <div><p class="tag">For studios and venues</p><h2>You have the room. We bring the <em>sound</em></h2>
+  <img width="1800" height="1199" src="img/instruments.jpg" alt="Gongs, bowls and handpan set up in a studio" loading="lazy"></div>
+  <div style="padding-top:clamp(0px,6vw,120px)">
+    <ul class="dots"><li>A yoga class, a sound journey, or one after the other</li><li>Up to 20 people, depending on the size of your room</li><li>We need a quiet space where everyone can lie down</li><li>We arrive at least 30 minutes early to set up</li><li>Outside Athens? Gladly, if travel expenses are covered</li></ul>
+    <a class="btn" href="#contact" data-focus="where">Plan something with us</a>
+  </div>
+</div></section>
+
+<section class="sec" id="who" data-bg style="padding-top:0;--ph:url(img/bg-bowl.jpg)"><div class="wrap">
+  <p class="tag">Who we are</p><h2>Tea and Christos</h2>
+  <div class="who">
+    <div><img width="932" height="1400" src="img/tea-bio.jpg" alt="Tea Kulaš on a stone wall by the sea" loading="lazy"><h3>Tea Kulaš</h3><p>Tea comes from Zadar, Croatia. She is a musicologist and a professional organ soloist. She has practised yoga since 2013 and got her teaching diploma in 2018. In 2019 she qualified as a Points of You coach, and in 2020 she went to sound therapy school, then kept learning in India and Nepal. She loves travelling and dancing, and believes the greatest virtue is respect for all forms of life.</p><a href="https://www.linkedin.com/in/tea-kulas/">Tea on LinkedIn</a></div>
+    <div><img width="1400" height="1400" src="img/christos-bio.jpg" alt="Christos Tolis sitting by the sea" loading="lazy" style="object-position:60% 30%"><h3>Christos Tolis</h3><p>Christos grew up and still lives in Athens. He is an engineer (NTUA), a filmmaker and a musician. He was usually found behind keyboards and synthesizers, until he got his first handpan in 2019 and everything changed. He loves to travel, dances tango and has an endless curiosity for physics and astronomy. He believes that to study the Universe is to study yourself.</p><a href="https://www.linkedin.com/in/christos-tolis-86740949/">Christos on LinkedIn</a></div>
+  </div>
+</div></section>
+
+<figure class="bleed" style="margin:0"><img width="2000" height="2000" src="img/amorgos.jpg" alt="A handpan on a rock above the sea, Amorgos" loading="lazy" style="object-position:50% 70%"><figcaption>Amorgos</figcaption></figure>
+
+<section id="contact">
+  <canvas id="gong" aria-hidden="true"></canvas>
+  <div class="wrap sec-in">
+    <p class="tag" style="color:#ddd7cdb0">Contact</p>
+    <h2>Tell us where, how many and <em>when</em></h2>
+    <form class="ask" id="ask" novalidate>
+      <fieldset><legend>What would you like?</legend><div class="chips" id="what"><button type="button" aria-pressed="false">Sound journey</button><button type="button" aria-pressed="false">Yoga with live handpan</button><button type="button" aria-pressed="false">Yoga class</button><button type="button" aria-pressed="false">Private session</button><button type="button" aria-pressed="false">Hotel, retreat or company event</button><button type="button" aria-pressed="false">Not sure yet</button></div></fieldset>
+      <div class="row"><label><span>Where</span><input name="where" placeholder="Your place, and the area" autocomplete="off"></label><label><span>How many</span><input name="many" inputmode="numeric" placeholder="Up to 20" autocomplete="off"></label><div class="when"><label><span>When</span><input name="when" placeholder="Pick a date or month" autocomplete="off" readonly inputmode="none" aria-haspopup="dialog" aria-expanded="false"></label><div class="cal" id="cal" role="dialog" aria-label="Choose when" hidden></div></div></div>
+      <div class="row two"><label><span>Your name</span><input name="name" autocomplete="name" required></label><label><span>Email or phone, so we can answer</span><input name="contact" autocomplete="email" required></label><label><span>Language</span><select name="lang"><option>English</option><option>Greek</option><option>Croatian</option><option>German</option></select></label></div>
+      <label><span>Anything else? (optional)</span><textarea name="msg" rows="2"></textarea></label>
+      <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="send"><button class="btn" type="submit">Strike the gong to send</button><small id="say" role="status" aria-live="polite"></small></div>
+      <p class="priv">We only use your details to reply to you.</p>
+    </form>
+    <div class="thanks" id="thanks" hidden role="status"><h3>Thank you<span></span></h3><p></p><small></small><button class="ask-link" type="button">Send another message</button></div>
+  </div>
+  <div class="wrap reach">
+    <p class="tag" style="color:#ddd7cdb0">Or reach us directly</p>
+    <div class="reach-grid">
+      <div><span>Email</span><a href="mailto:hello@palebluedot.gr">hello@palebluedot.gr</a></div>
+      <div><span>Christos · English, Greek</span><a href="tel:+306936154112">+30 693 615 4112</a></div>
+      <div><span>Tea · English, Croatian</span><a href="tel:+385989764439">+385 98 976 4439</a></div>
+      <div><span>Instagram</span><a href="https://www.instagram.com/pale.blue.dot.studio/">@pale.blue.dot.studio</a></div>
+    </div>
+  </div>
+  <p id="strike">Strike the gong</p>
+</section>
+<footer><span>Pale Blue Dot, cosmic sounds and yoga</span><span>Athens, Greece</span><span>Earth: NASA Earth Observatory; clouds: Solar System Scope (CC BY 4.0)</span></footer>
+
+
+<script>window.EARTH={day:"img/earth-day.jpg",night:"img/earth-night.jpg",clouds:"img/earth-clouds.jpg"}</script>
+<script>
+{
+const $=s=>document.querySelector(s),root=document.documentElement;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,touch=navigator.maxTouchPoints>0;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),T0=performance.now(),now=()=>(performance.now()-T0)/1000;
+
+/* ===== shared shader code ===== */
+const NOISE=`
+float h3(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}
+float n3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+ return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),
+ mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float fbm(vec3 p){float v=0.,a=.5;for(int i=0;i<6;i++){v+=a*n3(p);p=p*2.03+vec3(7.1,3.7,1.3);a*=.5;}return v;}`;
+const QUAD=`#version 300 es
+void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0.,1.);}`;
+const HEAD=`#version 300 es
+precision highp float;out vec4 o;uniform vec2 uR;uniform float uT,uP,uPal;uniform vec2 uM;uniform vec4 uHit[4];${NOISE}`;
+
+/* the dot: palettes 0 blue, 1 pale, 2 night */
+const DOT=HEAD+`
+uniform sampler2D uDay,uNight,uCloud;uniform float uReady;
+vec3 tg(sampler2D t,vec2 uv,vec2 dx,vec2 dy){return textureGrad(t,uv,dx,dy).rgb;}
+void main(){
+ vec2 uv=(gl_FragCoord.xy-.5*uR)/uR.y;float asp=uR.x/uR.y,px=1./uR.y,nar=step(asp,1.);
+ int pal=int(uPal+.5);
+ vec2 c0=mix(vec2(asp*.22,.10),vec2(asp*.16,.24),nar)+uM*.012;
+ float e=smoothstep(0.,1.,uP);
+ float R1=max(1.15,asp*.95);
+ float R=.0042*pow(R1/.0042,e);
+ float gx=smoothstep(.55,.88,uP),sink=smoothstep(.16,1.15,R);
+ vec2 c=vec2(mix(c0.x,0.,gx),mix(c0.y,mix(0.,-.06,sink),gx)-R*sink);
+ float far=1.-smoothstep(.12,.7,uP);
+ vec2 dir=normalize(vec2(.30,1.));vec2 q0=uv-c0;float s=dot(q0,vec2(dir.y,-dir.x));
+ float dust=.72+.5*fbm(vec3(uv*2.2,uT*.02));
+ vec3 col=vec3(.020,.017,.019);
+ float b1=exp(-s*s*190.),b2=exp(-pow(s+.30,2.)*46.),b3=exp(-pow(s-.34,2.)*30.);
+ vec3 beam=b1*vec3(.30,.185,.125)+b2*vec3(.085,.10,.095)+b3*vec3(.13,.075,.105);
+ col+=far*dust*beam;
+ vec2 g=floor(uv*130.),f=fract(uv*130.)-.5;float st=h3(vec3(g,3.));
+ col+=smoothstep(.9965,1.,st)*smoothstep(.28,.0,length(f))*vec3(.55,.6,.7)*(.35+.5*uP);
+ vec2 d=(uv-c)/R;float l=length(d),ds=(l-1.)*R;
+ /* sun: in front and to the left by day, behind the planet at night */
+ vec3 L=pal==2?normalize(vec3(.16,.17,-.97)):normalize(vec3(-.55,.55,.62));
+ /* a point on the globe for every pixel (clamped at the edge so the maps stay smooth) */
+ vec2 dc=d/max(1.,l/.999);
+ vec3 n=vec3(dc,sqrt(max(0.,1.-dot(dc,dc))));
+ float b=.40;vec3 r=vec3(n.x,n.y*cos(b)-n.z*sin(b),n.y*sin(b)+n.z*cos(b));
+ /* the globe turns as you scroll and stops with Greece in view */
+ float lon=atan(r.x,r.z)+.414-(1.-uP)*1.9,lat=asin(clamp(r.y,-1.,1.));
+ vec2 tuv=vec2(fract(lon/6.2831853+.5),.5-lat/3.1415927),t2=vec2(fract(tuv.x+.5),tuv.y);
+ vec2 dx=dFdx(tuv),dy=dFdy(tuv),dx2=dFdx(t2),dy2=dFdy(t2);
+ dx.x=abs(dx.x)<abs(dx2.x)?dx.x:dx2.x;dy.x=abs(dy.x)<abs(dy2.x)?dy.x:dy2.x;
+ vec3 day=pow(tg(uDay,tuv,dx,dy),vec3(2.2)),nl=tg(uNight,tuv,dx,dy);
+ float cl=tg(uCloud,vec2(tuv.x+uT*.0003,tuv.y),dx,dy).r;cl=smoothstep(.10,.85,cl);
+ float NL=dot(n,L),lit=max(NL,0.),dayA=smoothstep(-.10,.20,NL);
+ float ocean=smoothstep(.004,.03,day.b-day.r)*(1.-cl);
+ vec3 H=normalize(L+vec3(0,0,1));float nh=max(dot(n,H),0.);
+ vec3 surf=day*lit*2.4;
+ surf+=vec3(1.,.93,.82)*(pow(nh,90.)*1.3+pow(nh,14.)*.06)*ocean*lit;
+ surf=mix(surf,vec3(.93,.95,.98)*(lit*1.35),cl*.94);
+ float city=smoothstep(.55,.95,nl.r)*(1.-cl*.8);
+ surf+=vec3(1.,.70,.36)*city*(1.-dayA)*2.;
+ float fr=pow(1.-n.z,2.4);
+ surf=mix(surf,vec3(.28,.52,1.)*(lit*1.6+.01),fr*.6*smoothstep(-.25,.35,NL));
+ if(pal!=2)surf+=vec3(.9,.42,.18)*exp(-NL*NL*120.)*.03*(1.-cl);else surf*=smoothstep(.0,.25,NL)*.9+.1;
+ if(uReady<.5)surf=vec3(.05,.13,.30)*lit;
+ vec3 k=pow(1.-exp(-surf*1.7),vec3(1./2.2));
+ if(pal==1){k=mix(k,vec3(dot(k,vec3(.3,.55,.15))),.32)*vec3(.95,.99,1.04)+vec3(.02,.03,.045);}
+ k=mix(vec3(.70,.86,1.),k,smoothstep(.006,.022,R));
+ float side=clamp(dot(normalize(d+1e-5),normalize(L.xy))*.5+.5,0.,1.);
+ float hs=max(ds,0.)/max(R*.05,.0022);
+ float halo=exp(-hs)*(pal==2?pow(side,3.)*1.6+.03:(.22+.85*side));
+ col+=halo*(pal==1?vec3(.55,.68,.85):vec3(.30,.56,1.))*mix(.55,.9,e);
+ float in0=smoothstep(px*1.3,-px*1.3,ds);
+ col=mix(col,k,in0);
+ col+=(h3(vec3(gl_FragCoord.xy,fract(uT)*91.))-.5)*mix(.04,.018,uP);
+ o=vec4(max(col,0.),1.);}`;
+
+/* the gong */
+const GONG=HEAD+`
+uniform sampler2D uInk;
+vec2 h2(vec2 p){return vec2(h3(vec3(p,1.7)),h3(vec3(p,8.3)));}
+vec2 dents(vec2 p){vec2 g=floor(p),f=fract(p),n=vec2(0);
+ for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 o2=vec2(x,y);vec2 v=o2+h2(g+o2)*.8+.1-f;n+=v*exp(-dot(v,v)*3.6);}
+ return n;}
+void main(){
+ vec2 uv=(gl_FragCoord.xy-.5*uR)/uR.y;float asp=uR.x/uR.y,px=1./uR.y,nar=step(asp,1.);
+ vec2 c=mix(vec2(asp*.5-.20,.0),vec2(asp*.10,.09),nar);float R=mix(.58,asp*.50,nar);
+ float sh=0.;for(int i=0;i<4;i++)sh+=uHit[i].w*exp(-uHit[i].z*.9);
+ c.x+=sin(uT*9.)*sh*.0035;
+ vec2 d=(uv-c)/R;float r=length(d);vec2 rd=d/max(r,1e-4),T=vec2(-rd.y,rd.x);
+ vec3 lp=vec3(uM*vec2(asp*.5,.5),.42);
+ vec3 wall=vec3(.024,.040,.078)*(.35+1.5*exp(-length(uv-lp.xy)*1.7));
+ float shd=smoothstep(1.28,.85,length((uv-c-vec2(-.03,-.06)+(c-lp.xy)*.05)/R));wall*=1.-.8*shd;
+ wall*=.85+.3*fbm(vec3(uv*5.,1.));
+ vec3 col=wall;
+ float in0=smoothstep(px*1.4,-px*1.4,(r-1.)*R);
+ if(in0>0.){
+  float wob=(fbm(vec3(rd*1.5,r*2.))-.5)*.022;float rr=r+wob;
+  float lathe=smoothstep(.235,.25,rr)*smoothstep(.80,.785,rr);
+  float rim=smoothstep(.945,.96,r);
+  float gro=n3(vec3(r*330.,rd*1.2))*.6+n3(vec3(r*95.,rd*.8))*.4;
+  vec2 dn=dents(d*9.+3.)*.55+dents(d*21.)*.22;
+  vec2 wn=vec2(0);
+  for(int i=0;i<4;i++){vec2 q=uv-uHit[i].xy;float l=length(q),w=l-uHit[i].z*.55;
+   wn+=q/(l+.01)*cos(w*62.)*uHit[i].w*exp(-w*w*26.)*exp(-uHit[i].z*.75)*.42;
+   wn+=rd*cos(r*38.-uT*16.)*uHit[i].w*exp(-uHit[i].z*.9)*.06;}
+  vec2 tilt=dn*(.34-.16*lathe)+wn+rd*(gro-.5)*.10*lathe-rd*.10*pow(r,3.)+rd*rim*.9;
+  vec3 N=normalize(vec3(tilt,1.));
+  vec3 pos=vec3(uv,0.),Lv=lp-pos;float dl=length(Lv);vec3 L=Lv/dl,V=normalize(vec3(-uv*.35,1.)),H=normalize(L+V);
+  float att=1./(1.+dl*dl*2.2);
+  float th=dot(normalize(vec3(T+wn*.8+dn*.10,0.)),H);
+  float ani=pow(max(0.,1.-th*th),70.)+.35*pow(max(0.,1.-th*th),14.);
+  vec3 H2=normalize(normalize(vec3(-.9,.8,.7))+V);float t2=dot(normalize(vec3(T+wn+dn*.10,0.)),H2);
+  float ani2=pow(max(0.,1.-t2*t2),46.);
+  float nh=max(dot(N,H),0.),nl=max(dot(N,L),0.);
+  float pat=fbm(vec3(d*4.,2.)),spot=fbm(vec3(d*17.,5.));
+  vec3 gold=mix(vec3(.86,.64,.34),vec3(1.,.83,.54),gro);
+  vec3 dark=mix(vec3(.050,.042,.036),vec3(.165,.120,.082),pat)*(.6+.8*spot);
+  vec3 raw=dark*(.35+2.1*nl*att)+vec3(.95,.84,.66)*pow(nh,34.)*.55*att*(.4+spot)+vec3(.62,.50,.34)*pow(nh,7.)*.10*att;
+  vec3 lat=gold*(.04+.20*nl*att+ani*att*.95*(.45+.75*gro)+ani2*.16)*(.72+.5*pat);
+  lat+=vec3(1.,.93,.78)*pow(nh,90.)*.6*att;
+  vec3 k=mix(raw,lat,lathe);
+  float edge=exp(-pow((rr-.2425)*150.,2.))+exp(-pow((rr-.7925)*150.,2.));k*=1.-.55*edge;
+  /* the painted mark: two brush characters in black ink near the top of the gold ring, as on the real gong */
+  vec2 tq=(d-vec2(-.02,.455))/vec2(.27,.135);vec2 tuv=vec2(tq.x+.5,.5-tq.y);
+  float ink=0.;if(abs(tq.x)<.5&&abs(tq.y)<.5)ink=textureLod(uInk,tuv,1.).r;
+  ink*=smoothstep(.25,.9,ink+.35*(fbm(vec3(d.x*30.,d.y*90.,6.))-.5));
+  ink*=lathe*(.86+.14*spot);
+  k=mix(k,vec3(.020,.017,.016)*(.5+1.3*nl*att)+vec3(.55,.48,.40)*pow(nh,40.)*.35*att,ink);
+  k+=rim*gold*pow(max(dot(normalize(vec3(rd*.9,.6)),H),0.),10.)*.55*att;
+  col=mix(col,k,in0);}
+ col+=(h3(vec3(gl_FragCoord.xy,fract(uT)*91.))-.5)*.022;
+ col=col*(1.+.15*col)/(1.+.32*col);
+ o=vec4(pow(max(col,0.),vec3(.80)),1.);}`;
+
+/* the sand: Chladni-like field, one pattern per note */
+const SIM=`#version 300 es
+precision highp float;precision highp int;
+in vec4 s;out vec4 o;uniform float uT,uDt,uAmp,uMix;uniform vec3 uA,uB;uniform vec4 uHit[4];
+const float TAU=6.2831853;
+vec3 mode(vec2 p,vec3 m){float v=0.;vec2 g=vec2(0);int n=int(m.x);
+ for(int i=0;i<n;i++){float a=TAU*float(i)/m.x+m.z;vec2 d=vec2(cos(a),sin(a));float h=dot(p,d)*m.y;v+=cos(h);g-=sin(h)*d*m.y;}
+ return vec3(v,g)/sqrt(m.x);}
+vec3 field(vec2 p){vec3 f=mix(mode(p,uA),mode(p,uB),uMix);float w=2.0;return vec3(sin(f.x*w),cos(f.x*w)*w*f.yz);}
+uint h(uint x){x^=x>>16;x*=0x7feb352dU;x^=x>>15;x*=0x846ca68bU;x^=x>>16;return x;}
+void main(){
+ uint r=h(uint(gl_VertexID)*7919U+floatBitsToUint(uT));
+ float a=float(r&65535U)/65535.,b=float(r>>16)/65535.;r=h(r+17U);float c=float(r&65535U)/65535.,d=float(r>>16)/65535.;
+ vec2 p=s.xy;vec3 f=field(p);float k=mix(uA.y,uB.y,uMix);
+ vec2 v=-f.x*f.yz/(dot(f.yz,f.yz)+.09*k*k)*2.6;
+ float lift=0.;
+ for(int i=0;i<4;i++){vec2 q=p-uHit[i].xy;float l=length(q),w=l-uHit[i].z*.85;
+  float e=uHit[i].w*exp(-w*w*130.)*exp(-uHit[i].z*1.1);lift+=e;v+=q/(l+.02)*e*.7;}
+ float j=sqrt(uDt)*(.010+.055*min(abs(f.x),1.6)*uAmp+lift*.05);
+ float g=sqrt(-2.*log(a+1e-5));
+ p+=v*uDt+vec2(cos(b*TAU),sin(b*TAU))*g*j;
+ if(dot(p,p)>1.||c<.0012){float q=sqrt(d);p=vec2(cos(a*TAU),sin(a*TAU))*q;}
+ o=vec4(p,f.x,mix(s.w,lift*.6+abs(f.x)*uAmp*.3,.06));}`;
+const PTS=`#version 300 es
+precision highp float;
+in vec4 s;out float vE;out float vF;uniform float uT,uPx,uAsp,uSize;uniform vec2 uTilt;
+void main(){
+ vec2 q=s.xy;float y=s.w*.30;
+ float px=.92+uTilt.y,yw=uTilt.x;
+ vec3 P=vec3(q.x,y,q.y);P.xz=mat2(cos(yw),sin(yw),-sin(yw),cos(yw))*P.xz;
+ vec3 C=vec3(P.x,P.y*cos(px)-P.z*sin(px),P.y*sin(px)+P.z*cos(px));
+ float w=3.1-C.z;
+ gl_Position=vec4(C.x*uSize/uAsp,C.y*uSize,0.,w);
+ gl_PointSize=max(1.,uPx*(3.1/w)*(1.+s.w*.9));
+ vE=s.w;vF=smoothstep(1.,.9,length(s.xy))*clamp(1.1-(w-3.1)*.4,.3,1.2);}`;
+const PTF=`#version 300 es
+precision highp float;in float vE;in float vF;out vec4 c;uniform float uA0;
+void main(){float r=length(gl_PointCoord-.5);float a=smoothstep(.5,.2,r);
+ vec3 k=mix(vec3(.92,.80,.50),vec3(.95,.72,.30),clamp(vE*1.8,0.,1.));
+ c=vec4(k*a*vF*uA0*(1.+vE*1.2),1.);}`;
+
+/* ===== a small WebGL helper per canvas ===== */
+function GL(cv){const gl=cv.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance'});if(!gl)return null;
+ const prog=(vs,fs,tf)=>{const p=gl.createProgram();for(const [ty,src] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);
+   if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(s));gl.attachShader(p,s);}
+  gl.bindAttribLocation(p,0,'s');if(tf)gl.transformFeedbackVaryings(p,['o'],gl.INTERLEAVED_ATTRIBS);gl.linkProgram(p);
+  if(!gl.getProgramParameter(p,gl.LINK_STATUS))console.error(gl.getProgramInfoLog(p));
+  const u={};return{p,u:n=>n in u?u[n]:(u[n]=gl.getUniformLocation(p,n))};};
+ return{gl,prog};}
+function fit(cv,max,scale){const d=Math.min(devicePixelRatio,max)*scale,w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);if(w&&h&&(cv.width!==w||cv.height!==h)){cv.width=w;cv.height=h;}}
+const packHits=(hits,t)=>{const a=new Float32Array(16);hits.splice(0,Math.max(0,hits.length-4));hits.forEach((h,i)=>a.set([h.x,h.y,t-h.t,h.s],i*4));return a;};
+
+/* ===== sound: made in the browser for now ===== */
+let ac,out,wet,soundOn=true;
+function audio(){if(!soundOn)return null;if(!ac){ac=new AudioContext();out=ac.createGain();const comp=ac.createDynamicsCompressor();out.connect(comp).connect(ac.destination);
+  wet=ac.createConvolver();const n=ac.sampleRate*3.2,b=ac.createBuffer(2,n,ac.sampleRate);
+  for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3.2);}
+  wet.buffer=b;const wg=ac.createGain();wg.gain.value=.32;wet.connect(wg).connect(out);}
+ if(ac.state!=='running')ac.resume();return ac;}
+function voice(f,g,attack,decay,when,dest){const o=ac.createOscillator(),a=ac.createGain();o.frequency.value=f;a.gain.setValueAtTime(0,when);a.gain.linearRampToValueAtTime(g,when+attack);a.gain.setTargetAtTime(0,when+attack,decay);o.connect(a);a.connect(out);a.connect(wet);o.start(when);o.stop(when+attack+decay*7);}
+/* handpan: tuned fundamental, octave and compound fifth, with a soft thump */
+function handpan(f){if(!audio())return;const t=ac.currentTime+.005,len=1.8*Math.pow(87.3/f,.3);
+ voice(f,.30,.004,len,t);voice(f*1.0021,.08,.004,len*.8,t);voice(f*2,.11,.003,len*.55,t);voice(f*3,.045,.002,len*.3,t);voice(f*4.02,.012,.002,.12,t);
+ const n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*.08,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,4);
+ const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=f*1.5;const g=ac.createGain();g.gain.value=.10;n.buffer=b;n.connect(lp).connect(g).connect(out);n.start(t);}
+function gongSound(){if(!audio())return;const t=ac.currentTime+.01,base=73;
+ for(const [r,g,len] of [[1,.45,3.2],[1.48,.3,2.6],[2.03,.3,2.4],[2.71,.24,2],[3.39,.18,1.6],[4.17,.14,1.3],[5.43,.09,1],[6.79,.06,.8],[8.9,.035,.55]])
+  for(const det of [-.0016,.0016])voice(base*r*(1+det*(1+r*.2)),g*.16,.02+r*.06,len,t);}
+
+/* ===== scene 1: the dot ===== */
+const scenes=[];
+const hero=$('#hero'),space=$('#space'),here=$('#here');
+const ss=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);},mx=(a,b,t)=>a+(b-a)*t;
+/* where Athens is on screen: the same sums as the Earth shader */
+function athens(P,m){const W=space.clientWidth,H=space.clientHeight,asp=W/H,nar=asp<=1?1:0;
+ const c0=[mx(asp*.22,asp*.16,nar)+m[0]*.012,mx(.10,.24,nar)+m[1]*.012];
+ const e=ss(0,1,P),R1=Math.max(1.15,asp*.95),R=.0042*Math.pow(R1/.0042,e),gx=ss(.55,.88,P),sink=ss(.16,1.15,R);
+ const c=[mx(c0[0],0,gx),mx(c0[1],mx(0,-.06,sink),gx)-R*sink];
+ const a=(1-P)*1.9+.0002,f=.6629,b=.40,r=[Math.cos(f)*Math.sin(a),Math.sin(f),Math.cos(f)*Math.cos(a)];
+ const n=[r[0],r[1]*Math.cos(b)+r[2]*Math.sin(b),-r[1]*Math.sin(b)+r[2]*Math.cos(b)];
+ const o=n[2]>.15?clamp((P-.86)*8,0,1):0;
+ here.style.opacity=o;here.classList.toggle('on',o>.5);here.classList.toggle('below',W<700);
+ here.style.transform=`translate(${W/2+(c[0]+n[0]*R)*H}px,${H/2-(c[1]+n[1]*R)*H}px)`;}
+{const g=GL(space);if(g){const {gl,prog}=g,P=prog(QUAD,DOT);let prog_=0,m=[.4,.2],mt=[.4,.2],scale=1,loaded=0;
+ const aniso=gl.getExtension('EXT_texture_filter_anisotropic');
+ /* the three Earth maps (day, night lights, clouds) come from earth-maps.js */
+ ['day','night','clouds'].forEach((k,i)=>{const src=window.EARTH&&EARTH[k];if(!src)return;const img=new Image();img.onload=()=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);if(aniso)gl.texParameterf(gl.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,8);loaded++;};img.src=src;});
+ addEventListener('pointermove',e=>{mt=[e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2];},{passive:true});
+ scenes.push({el:$('#stage'),cv:space,draw(t,dt){fit(space,1.5,scale);const max=hero.offsetHeight-innerHeight,p=still?0:clamp(scrollY/Math.max(1,max),0,1);const sp=.5*(dt||.016);prog_+=clamp((p-prog_)*.09,-sp,sp);
+  m[0]+=(mt[0]-m[0])*.05;m[1]+=(mt[1]-m[1])*.05;
+  $('#lead').style.opacity=clamp(1-(p-.08)*6.25,0,1);$('#lead').style.visibility=p>.25?'hidden':'visible';
+  $('#why').style.opacity=clamp(Math.min((p-.2)*9,(.63-p)*9),0,1);$('#home').style.opacity=clamp((p-.84)*8,0,1);$('#cue').style.opacity=clamp(1-p*12,0,1);athens(prog_,m);
+  gl.viewport(0,0,space.width,space.height);gl.useProgram(P.p);gl.uniform2f(P.u('uR'),space.width,space.height);gl.uniform1f(P.u('uT'),t);gl.uniform1f(P.u('uP'),prog_);
+  gl.uniform1f(P.u('uPal'),{day:0,pale:1,night:2}[root.dataset.earth]||0);gl.uniform1i(P.u('uDay'),0);gl.uniform1i(P.u('uNight'),1);gl.uniform1i(P.u('uCloud'),2);gl.uniform1f(P.u('uReady'),loaded===3?1:0);gl.uniform2fv(P.u('uM'),m);gl.drawArrays(gl.TRIANGLES,0,3);},slow(){scale=Math.max(.5,scale*.8);}});}}
+
+/* ===== scene 2: the handpan plate ===== */
+const NOTES=[['F3',174.61],['G3',196],['A♭3',207.65],['C4',261.63],['E♭4',311.13],['F4',349.23],['G4',392],['A♭4',415.3],['C5',523.25]];
+/* where each tone field sits: ding in the middle, then a zigzag up the instrument (near side = +y) */
+const ANG=[112.5,67.5,157.5,22.5,202.5,-22.5,247.5,292.5].map(a=>a*Math.PI/180);
+const FIELD=[[0,0],...ANG.map(a=>[Math.cos(a)*.68,Math.sin(a)*.68])];
+const SYM=[6,5,7,8,5,9,7,10,12];
+const MODE=NOTES.map(([n,f],i)=>[SYM[i],9*Math.sqrt(f/174.61)+3,i*.37]);
+const box=$('#plate-box'),plate=$('#plate');
+box.insertAdjacentHTML('beforeend',NOTES.map(n=>`<span class="nt">${n[0]}</span>`).join(''));
+const tags=[...box.querySelectorAll('.nt')];
+{const g=GL(plate);if(g){const {gl,prog}=g,COUNT=touch?60000:150000;
+ const sim=prog(SIM,`#version 300 es
+precision lowp float;out vec4 c;void main(){c=vec4(0);}`,true),pts=prog(PTS,PTF);
+ const d0=new Float32Array(COUNT*4);for(let i=0;i<COUNT;i++){const a=Math.random()*6.2832,r=Math.sqrt(Math.random());d0[i*4]=Math.cos(a)*r;d0[i*4+1]=Math.sin(a)*r;d0[i*4+3]=.5;}
+ const buf=[0,1].map(()=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d0,gl.DYNAMIC_COPY);return b;});
+ const vao=buf.map(b=>{const v=gl.createVertexArray();gl.bindVertexArray(v);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,4,gl.FLOAT,false,0,0);return v;});
+ gl.bindVertexArray(null);gl.bindBuffer(gl.ARRAY_BUFFER,null);const tfo=gl.createTransformFeedback();let cur=0,hits=[],from=0,to=0,mix=1,last=-9,auto=6,tilt=[0,0],tt=[0,0],scale=1;
+ const SIZE=2.9;
+ const pitch=()=>.92+tilt[1];
+ function project(x,y){const yw=tilt[0],px=pitch(),X=Math.cos(yw)*x-Math.sin(yw)*y,Z=Math.sin(yw)*x+Math.cos(yw)*y;
+  const Cy=-Z*Math.sin(px),Cz=Z*Math.cos(px),w=3.1-Cz;return[X*SIZE/w,Cy*SIZE/w];}
+ function unproject(nx,ny){const px=pitch(),z=3.1*ny/(ny*Math.cos(px)-SIZE*Math.sin(px)),w=3.1-z*Math.cos(px),X=nx*w/SIZE,yw=tilt[0];
+  return[Math.cos(yw)*X+Math.sin(yw)*z,-Math.sin(yw)*X+Math.cos(yw)*z];}
+ function play(i,x,y,quiet){from=to;to=i;mix=0;last=now();hits.push({x,y,t:now(),s:quiet?.6:1});if(!quiet)handpan(NOTES[i][1]/2);
+  tags.forEach((s,k)=>s.classList.toggle('on',k===i));clearTimeout(play.t);play.t=setTimeout(()=>tags[i].classList.remove('on'),1400);}
+ function step(dt,t){mix=Math.min(1,mix+dt/2.2);const e=mix*mix*(3-2*mix);
+  gl.useProgram(sim.p);gl.uniform1f(sim.u('uT'),t);gl.uniform1f(sim.u('uDt'),dt);gl.uniform1f(sim.u('uMix'),e);gl.uniform1f(sim.u('uAmp'),.55+.5*Math.sin(Math.PI*mix)*(mix<1?1:0));
+  gl.uniform3fv(sim.u('uA'),MODE[from]);gl.uniform3fv(sim.u('uB'),MODE[to]);gl.uniform4fv(sim.u('uHit[0]'),packHits(hits,t));
+  gl.bindVertexArray(vao[cur]);gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK,tfo);gl.bindBufferBase(gl.TRANSFORM_FEEDBACK_BUFFER,0,buf[1-cur]);
+  gl.enable(gl.RASTERIZER_DISCARD);gl.beginTransformFeedback(gl.POINTS);gl.drawArrays(gl.POINTS,0,COUNT);gl.endTransformFeedback();gl.disable(gl.RASTERIZER_DISCARD);
+  gl.bindBufferBase(gl.TRANSFORM_FEEDBACK_BUFFER,0,null);gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK,null);cur=1-cur;}
+ function render(t){gl.viewport(0,0,plate.width,plate.height);gl.clearColor(1,1,1,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.ZERO,gl.ONE_MINUS_SRC_COLOR);
+  gl.useProgram(pts.p);gl.uniform1f(pts.u('uPx'),1.25*plate.width/plate.clientWidth);gl.uniform1f(pts.u('uAsp'),plate.width/plate.height);gl.uniform1f(pts.u('uSize'),SIZE);
+  gl.uniform2fv(pts.u('uTilt'),tilt);gl.uniform1f(pts.u('uA0'),touch?.34:.21);gl.bindVertexArray(vao[cur]);gl.drawArrays(gl.POINTS,0,COUNT);gl.bindVertexArray(null);gl.disable(gl.BLEND);
+  const W=plate.clientWidth,H=plate.clientHeight;FIELD.forEach(([x,y],i)=>{const [a,b]=project(x,y);tags[i].style.left=(a+1)/2*W+'px';tags[i].style.top=(1-b)/2*H+'px';});}
+ box.addEventListener('pointermove',e=>{const r=box.getBoundingClientRect();tt=[((e.clientX-r.left)/r.width-.5)*.22,-((e.clientY-r.top)/r.height-.5)*.16];});
+ box.addEventListener('pointerleave',()=>tt=[0,0]);
+ /* a one-minute taste of a sound journey: a slow walk through the scale, back to the ding now and then */
+ let tour=0,tourNext=0,tourAt=0;const tourBtn=$('#tour');
+ const tourPick=()=>{if(tourAt&&Math.random()<.22)return 0;let i=tourAt+[-2,-1,1,1,2][Math.random()*5|0];if(i<1)i=1+(Math.random()*3|0);if(i>8)i=8-(Math.random()*3|0);return i;};
+ function tourStop(){tour=0;tourBtn.textContent='Play a one-minute journey';tourBtn.setAttribute('aria-pressed','false');}
+ tourBtn.onclick=()=>{if(tour)return tourStop();audio();tour=now();tourNext=tour;tourAt=0;tourBtn.textContent='Stop';tourBtn.setAttribute('aria-pressed','true');};
+ box.addEventListener('pointerdown',e=>{const r=box.getBoundingClientRect(),[x,y]=unproject((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);
+  if(Math.hypot(x,y)>1.08)return;let best=0,bd=9;FIELD.forEach(([fx,fy],i)=>{const dd=Math.hypot(x-fx,y-fy)*(i?1:1.25);if(dd<bd){bd=dd;best=i;}});play(best,x,y);});
+ scenes.push({el:box,cv:plate,draw(t,dt){fit(plate,2,scale);tilt[0]+=(tt[0]-tilt[0])*.06;tilt[1]+=(tt[1]-tilt[1])*.06;
+   /* when nobody plays, the plate walks through the scale on its own, silently */
+   if(tour){if(t-tour>60)tourStop();else if(t>=tourNext){tourAt=tourPick();play(tourAt,FIELD[tourAt][0],FIELD[tourAt][1]);tourNext=t+1.9+Math.random()*1.7;}}
+   else if(t-last>auto){const i=(to+1)%9;play(i,FIELD[i][0],FIELD[i][1],true);auto=7;}
+   step(Math.min(dt,.033),t);render(t);},
+  still(){fit(plate,2,1);to=from=0;for(let i=0;i<240;i++)step(.03,i*.031);render(0);},slow(){scale=Math.max(.6,scale*.85);}});}}
+
+/* ===== scene 3: the gong ===== */
+const contact=$('#contact'),gongCv=$('#gong');let strikeGong=()=>gongSound(),filled=()=>false,send=()=>{};
+{const g=GL(gongCv);if(g){const {gl,prog}=g,P=prog(QUAD,GONG);
+ {/* the two characters on the gong, painted once with round brush dabs */
+  const cv=document.createElement('canvas');cv.width=512;cv.height=256;const x=cv.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,512,256);x.fillStyle='#fff';
+  const st=(bx,p0,p1,p2,w0,w1)=>{for(let i=0;i<=90;i++){const t=i/90,u=1-t,X=u*u*p0[0]+2*u*t*p1[0]+t*t*p2[0],Y=u*u*p0[1]+2*u*t*p1[1]+t*t*p2[1];
+    const w=(w0+(w1-w0)*t)*Math.min(1,.55+t*6);x.beginPath();x.arc(bx+X*220,18+Y*220,w*220,0,7);x.fill();}};
+  st(30,[.30,.08],[.38,.14],[.44,.24],.03,.07);st(30,[.18,.30],[.27,.36],[.33,.45],.03,.07);
+  st(30,[.04,.62],[.50,.55],[.96,.55],.055,.06);st(30,[.60,.03],[.63,.62],[.05,.98],.07,.012);st(30,[.62,.74],[.72,.80],[.85,.95],.028,.085);
+  st(270,[.52,.04],[.50,.60],[.04,.96],.07,.012);st(270,[.50,.42],[.64,.80],[.98,.92],.022,.09);
+  const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,cv);gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);}let hits=[],m=[.5,.3],mt=[.5,.3],scale=1;
+ contact.addEventListener('pointermove',e=>{const r=gongCv.getBoundingClientRect();mt=[(e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2];},{passive:true});
+ strikeGong=(x,y)=>{if(x==null){const r=gongCv.getBoundingClientRect(),asp=r.width/r.height,nar=asp<=1;x=(nar?asp*.10:asp*.5-.20)+(Math.random()-.5)*.12;y=(nar?.09:0)+(Math.random()-.5)*.12;}hits.push({x,y,t:now(),s:1});gongSound();};
+ gongCv.addEventListener('pointerdown',e=>{const r=gongCv.getBoundingClientRect(),asp=r.width/r.height;strikeGong(((e.clientX-r.left)/r.width*2-1)*asp*.5,(1-(e.clientY-r.top)/r.height*2)*.5);if(filled())send();});
+ scenes.push({el:contact,cv:gongCv,draw(t){fit(gongCv,1.5,scale);if(touch&&!m.user){mt=[Math.sin(t*.35)*.6,.35+Math.cos(t*.27)*.35];}
+   m[0]+=(mt[0]-m[0])*.07;m[1]+=(mt[1]-m[1])*.07;gl.viewport(0,0,gongCv.width,gongCv.height);gl.useProgram(P.p);
+   gl.uniform2f(P.u('uR'),gongCv.width,gongCv.height);gl.uniform1f(P.u('uT'),t);gl.uniform2fv(P.u('uM'),m);gl.uniform4fv(P.u('uHit[0]'),packHits(hits.filter(h=>t-h.t<9),t));gl.drawArrays(gl.TRIANGLES,0,3);},
+  slow(){scale=Math.max(.5,scale*.8);}});}}
+
+/* ===== the form: what, where, how many, when; the gong sends it ===== */
+const ask=$('#ask'),chips=[...document.querySelectorAll('#what button')],val=n=>ask.elements[n].value.trim();
+const what=()=>chips.filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.textContent);
+filled=()=>!ask.hidden&&(what().length>0||['where','many','when','name','contact','msg'].some(n=>val(n)));
+const hint=()=>{$('#strike').textContent=filled()?'Strike the gong to send':'Strike the gong';};
+chips.forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');hint();});
+ask.addEventListener('input',hint);
+/* where messages go. Set the key when the site is live: Web3Forms (free) delivers each message to hello@palebluedot.gr.
+   Without a key, this preview only acts out the sending. */
+const FORM={endpoint:'https://api.web3forms.com/submit',key:'d0f1812c-656b-4b54-9fd6-c879149ce6bc'};
+function message(){const w=what().join(', ')||'Not sure yet',many=val('many'),name=val('name'),contact=val('contact');
+ return{subject:['Pale Blue Dot',w,many&&(/^\d+$/.test(many)?many+' people':many),val('when')].filter(Boolean).join(' · '),
+  from_name:name,...(contact.includes('@')?{email:contact}:{}),Name:name,'Email or phone':contact,What:w,Where:val('where'),'How many':many,When:val('when'),
+  Language:ask.elements.lang.value,Message:val('msg'),botcheck:ask.elements.botcheck.checked};}
+async function deliver(data){if(!FORM.key){await new Promise(r=>setTimeout(r,1400));return{ok:true,preview:true};}
+ try{const r=await fetch(FORM.endpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:FORM.key,...data})});
+  const j=await r.json().catch(()=>({}));return{ok:r.ok&&j.success!==false};}catch{return{ok:false};}}
+const say=$('#say'),btn=ask.querySelector('[type=submit]'),thanks=$('#thanks');let sending=0;
+function check(){const bad=['name','contact'].filter(n=>!val(n));
+ const c=val('contact');if(c&&!/@|\d{6,}/.test(c.replace(/[\s()+.-]/g,'')))bad.push('contact');
+ ['name','contact'].forEach(n=>ask.elements[n].setAttribute('aria-invalid',bad.includes(n)));
+ if(bad.length){say.textContent='Please add your name and an email or phone, so we can answer you.';say.className='warn';ask.elements[bad[0]].focus({preventScroll:true});return false;}
+ say.textContent='';say.className='';return true;}
+send=async()=>{if(sending||!check())return;sending=1;btn.disabled=true;say.textContent='Sending…';
+ const data=message(),res=await deliver(data);sending=0;btn.disabled=false;
+ if(!res.ok){say.textContent='Sorry, that didn\'t go through. Please try again, or write to hello@palebluedot.gr.';say.className='warn';return;}
+ say.textContent='';const lang=data.Language;
+ thanks.querySelector('span').textContent=data.Name?', '+data.Name.split(' ')[0]:'';
+ thanks.querySelector('p').textContent=`Your message is with Tea and Christos. We'll get back to you soon${lang!=='English'?', in '+lang:''}.`;
+ thanks.querySelector('small').textContent=res.preview?'Preview only: nothing was sent yet.':'';
+ ask.hidden=true;thanks.hidden=false;$('#strike').textContent='Strike the gong';};
+/* the When calendar: one day, a few days, or a whole month */
+const cal=$('#cal'),whenBox=cal.parentNode,whenIn=ask.elements.when,
+ MON=['January','February','March','April','May','June','July','August','September','October','November','December'],
+ WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+let cm='day',cv,ca=null,cb=null,ch=null,cmon=null;
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d},same=(x,y)=>!!(x&&y&&+x===+y),
+ dayTxt=d=>`${WD[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()].slice(0,3)} ${d.getFullYear()}`,
+ rangeTxt=(a,b)=>{const M=x=>MON[x.getMonth()].slice(0,3);if(same(a,b))return dayTxt(a);
+  if(a.getFullYear()!==b.getFullYear())return `${a.getDate()} ${M(a)} ${a.getFullYear()} – ${b.getDate()} ${M(b)} ${b.getFullYear()}`;
+  return a.getMonth()===b.getMonth()?`${a.getDate()}–${b.getDate()} ${MON[a.getMonth()]} ${a.getFullYear()}`:`${a.getDate()} ${M(a)} – ${b.getDate()} ${M(b)} ${b.getFullYear()}`;},
+ setWhen=v=>{whenIn.value=v;whenIn.removeAttribute('aria-invalid');hint();},
+ tip=()=>cm==='month'?'Pick a month':cm==='day'?'Pick a day':ca&&!cb?'Now pick the last day':'Pick the first day';
+function calHead(label,back){return `<div class="cal-head"><button type="button" class="cal-nav" data-step="-1" aria-label="Earlier" ${back?'':'disabled'}>‹</button><b>${label}</b><button type="button" class="cal-nav" data-step="1" aria-label="Later">›</button></div>`;}
+function calRender(){const t=today(),y=cv.getFullYear(),m=cv.getMonth();
+ let h='<div class="cal-modes">'+[['day','A day'],['range','A few days'],['month','A month']].map(([k,l])=>`<button type="button" data-m="${k}" aria-pressed="${k===cm}">${l}</button>`).join('')+'</div>';
+ if(cm==='month'){h+=calHead(y,y>t.getFullYear())+'<div class="cal-months">'+MON.map((n,i)=>{const past=y*12+i<t.getFullYear()*12+t.getMonth(),on=cmon&&cmon.y===y&&cmon.m===i;
+   return `<button type="button" data-mo="${i}" aria-label="${n} ${y}" aria-pressed="${!!on}" ${past?'disabled':''}>${n.slice(0,3)}</button>`;}).join('')+'</div>';}
+ else{h+=calHead(`${MON[m]} ${y}`,y*12+m>t.getFullYear()*12+t.getMonth())+'<div class="cal-days">'+['Mo','Tu','We','Th','Fr','Sa','Su'].map(d=>`<i>${d}</i>`).join('');
+  for(let i=(new Date(y,m,1).getDay()+6)%7;i>0;i--)h+='<span></span>';
+  for(let d=1,n=new Date(y,m+1,0).getDate();d<=n;d++){const x=new Date(y,m,d),on=same(x,ca)||same(x,cb);
+   h+=`<button type="button" data-d="${d}" class="${same(x,t)?'today':''}${on?' sel':''}" aria-label="${dayTxt(x)}" aria-pressed="${on}" ${x<t?'disabled':''}>${d}</button>`;}
+  h+='</div>';}
+ cal.innerHTML=h+`<div class="cal-foot"><small>${tip()}</small><button type="button" class="cal-clear">Clear</button></div>`;calPaint();}
+/* the band between the first and last day, also while the pointer looks for the last day */
+function calPaint(){if(cm!=='range')return;const hi=cb||(ca&&ch&&ch>ca?ch:null);
+ cal.querySelectorAll('[data-d]').forEach(b=>{const x=new Date(cv.getFullYear(),cv.getMonth(),+b.dataset.d),band=!!(ca&&hi&&!same(ca,hi));
+  b.classList.toggle('mid',band&&x>ca&&x<hi);b.classList.toggle('start',band&&same(x,ca));b.classList.toggle('end',band&&same(x,hi));});}
+function calOpen(){if(!cal.hidden)return;const d=cmon?new Date(cmon.y,cmon.m,1):ca||today();cv=new Date(d.getFullYear(),d.getMonth(),1);calRender();cal.hidden=false;whenIn.setAttribute('aria-expanded','true');
+ /* make sure the whole calendar is on screen, phones especially */
+ const r=cal.getBoundingClientRect(),bar=document.querySelector('#pick'),over=r.bottom+16+(bar?bar.offsetHeight+14:0)-innerHeight;if(over>0)scrollBy({top:over,behavior:still?'auto':'smooth'});}
+function calClose(focus){if(cal.hidden)return;cal.hidden=true;ch=null;whenIn.setAttribute('aria-expanded','false');if(focus)whenIn.focus({preventScroll:true});}
+whenIn.addEventListener('click',calOpen);
+whenIn.addEventListener('keydown',e=>{if(['Enter',' ','ArrowDown'].includes(e.key)){e.preventDefault();calOpen();cal.querySelector('[aria-pressed=true],button:not(:disabled)')?.focus();}});
+whenBox.addEventListener('keydown',e=>{if(e.key==='Escape'&&!cal.hidden){e.stopPropagation();calClose(true);}});
+whenBox.addEventListener('focusout',e=>{if(e.relatedTarget&&!whenBox.contains(e.relatedTarget))calClose();});
+/* a click outside only closes the calendar: it must not strike the gong and send by accident */
+addEventListener('pointerdown',e=>{if(cal.hidden||whenBox.contains(e.target))return;calClose();if(e.target===gongCv)e.stopPropagation();},true);
+cal.addEventListener('mouseover',e=>{if(cm!=='range'||!ca||cb)return;const b=e.target.closest('[data-d]');ch=b&&!b.disabled?new Date(cv.getFullYear(),cv.getMonth(),+b.dataset.d):null;calPaint();});
+cal.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const had=document.activeElement===b;let keep='';
+ if(b.dataset.m){cm=b.dataset.m;ca=cb=ch=null;cmon=null;keep=`[data-m=${cm}]`;}
+ else if(b.dataset.step){const k=+b.dataset.step;cv=cm==='month'?new Date(cv.getFullYear()+k,0,1):new Date(cv.getFullYear(),cv.getMonth()+k,1);keep=`[data-step="${k}"]`;}
+ else if(b.classList.contains('cal-clear')){ca=cb=ch=null;cmon=null;setWhen('');keep='.cal-clear';}
+ else if(b.dataset.mo){cmon={y:cv.getFullYear(),m:+b.dataset.mo};setWhen(`${MON[cmon.m]} ${cmon.y}`);return calClose(true);}
+ else if(b.dataset.d){const x=new Date(cv.getFullYear(),cv.getMonth(),+b.dataset.d);
+  if(cm==='day'){ca=x;cb=null;setWhen(dayTxt(x));return calClose(true);}
+  if(!ca||cb||x<ca){ca=x;cb=null;keep=`[data-d="${b.dataset.d}"]`;}
+  else{cb=x;setWhen(rangeTxt(ca,cb));return calClose(true);}}
+ calRender();if(had&&keep)cal.querySelector(keep)?.focus({preventScroll:true});});
+ask.addEventListener('reset',()=>{ca=cb=ch=null;cmon=null;cm='day';calClose();});
+thanks.querySelector('button').onclick=()=>{ask.reset();chips.forEach(b=>b.setAttribute('aria-pressed','false'));ask.querySelectorAll('[aria-invalid]').forEach(i=>i.removeAttribute('aria-invalid'));thanks.hidden=true;ask.hidden=false;hint();};
+ask.addEventListener('submit',e=>{e.preventDefault();if(!sending&&check())strikeGong();send();});
+window.PBD={message};
+/* links into the form pick the right answer, then scroll gently */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();
+ if(a.dataset.what){chips.forEach(b=>b.setAttribute('aria-pressed',b.textContent===a.dataset.what));hint();}
+ t.scrollIntoView({behavior:still?'auto':'smooth'});
+ /* photos that load on the way can push the page; land exactly once the scroll ends */
+ addEventListener('scrollend',()=>{if(Math.abs(t.getBoundingClientRect().top)>4)t.scrollIntoView({behavior:'smooth'});},{once:true});
+ const f=a.dataset.focus&&ask.elements[a.dataset.focus];if(f)setTimeout(()=>f.focus({preventScroll:true}),still?0:1000);});
+
+/* ===== calmer scrolling through the Earth =====
+   inside the opening, the mouse wheel and trackpad move the page at a steady pace, however hard they are pushed;
+   after it, scrolling is normal again. Phones keep their own scrolling: there the Earth itself catches up gently. */
+let wheelTo=null,wheelY=0;const heroEnd=()=>hero.offsetHeight-innerHeight;
+if(!still&&!touch){addEventListener('wheel',e=>{if(e.ctrlKey||!e.deltaY)return;const end=heroEnd();
+  if(wheelTo===null&&(scrollY>end+1||(scrollY>=end-1&&e.deltaY>0)))return;
+  e.preventDefault();if(wheelTo===null)wheelY=scrollY;
+  const d=e.deltaY*(e.deltaMode===1?32:e.deltaMode===2?innerHeight:1);wheelTo=clamp(clamp(wheelTo??scrollY,0,end)+d,0,end);},{passive:false});
+ for(const ev of ['keydown','pointerdown','touchstart'])addEventListener(ev,()=>wheelTo=null,{passive:true});}
+function wheelStep(dt){if(wheelTo===null)return;const max=heroEnd()/3.4*dt,d=wheelTo-wheelY;
+ wheelY+=clamp(d*Math.min(1,dt*4.5),-max,max);scrollTo(0,wheelY);if(Math.abs(d)<.6)wheelTo=null;}
+
+/* ===== one loop, drawing only what is on screen ===== */
+const seen=new Map();const io=new IntersectionObserver(es=>es.forEach(e=>seen.set(e.target,e.isIntersecting)),{rootMargin:'100px'});
+scenes.forEach(s=>io.observe(s.el));
+let prev=performance.now(),avg=16,n=0;
+function loop(){requestAnimationFrame(loop);const p=performance.now(),raw=p-prev;prev=p;if(document.hidden)return;const t=now(),dt=raw/1000;wheelStep(Math.min(dt,.05));
+ const live=scenes.filter(s=>seen.get(s.el));live.forEach(s=>s.draw(t,dt));
+ /* a slower computer gets a slightly softer picture rather than a stutter */
+ if(raw<200&&live.length&&++n>40){avg=avg*.95+raw*.05;if(avg>30){live.forEach(s=>s.slow());avg=16;n=0;}}
+ $('#top').classList.toggle('solid',scrollY>hero.offsetHeight-innerHeight*.5);}
+if(still){addEventListener('load',()=>scenes.forEach(s=>s.still?s.still():s.draw(8,.016)));}else requestAnimationFrame(loop);
+
+/* ===== preview switches ===== */
+}
+</script>
+</body>
+</html>

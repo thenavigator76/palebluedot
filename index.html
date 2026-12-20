@@ -45,6 +45,7 @@ h2{font-size:calc(clamp(42px,6.2vw,104px)*var(--k));line-height:1}
 h3{font-size:calc(clamp(28px,2.6vw,42px)*var(--k));line-height:1.08}
 .soft{color:var(--soft)}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 28px;border-radius:99px;text-decoration:none;font-weight:500;font-size:16px;background:var(--ink);color:var(--bg);transition:background .25s,color .25s}
+button.btn{font-family:inherit;border:0;cursor:pointer}
 .btn:hover{background:var(--dot)}
 .btn.ghost{background:#14213d10;color:var(--ink)}
 .btn.ghost:hover{background:#14213d1f}
@@ -94,6 +95,7 @@ nav a:hover{opacity:1;color:var(--dot)}
 .duo figure:nth-child(2){margin-top:clamp(0px,12vw,180px)}
 .duo h3{margin:28px 0 12px}
 .duo p,.trio p{color:var(--soft);max-width:40ch}
+.trio p+p{margin-top:.8em}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px clamp(28px,4vw,64px);margin-top:clamp(80px,10vw,150px)}
 .trio h3{margin-bottom:14px}
 
@@ -104,7 +106,7 @@ nav a:hover{opacity:1;color:var(--dot)}
 
 /* 3 the handpan */
 #journey .grid{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:40px 4vw;align-items:center}
-#journey .big{font-size:calc(clamp(26px,2.5vw,40px)*var(--k));line-height:1.25;margin:0 0 28px}
+#journey .big{font-size:calc(clamp(23px,2vw,32px)*var(--k));line-height:1.25;margin:0 0 28px}
 #journey .note{color:var(--soft);max-width:46ch}
 #plate-box{position:relative;aspect-ratio:1/1;width:100%;max-width:900px;justify-self:end;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #plate{position:absolute;inset:0;width:100%;height:100%}
@@ -276,7 +278,7 @@ footer{padding:28px var(--gut) 110px;font-size:14px;color:var(--soft);display:fl
   <canvas id="space" aria-hidden="true"></canvas>
   <div class="layer" id="lead">
     <h1>Yoga and sound journeys in Athens, <em>in English</em></h1>
-    <p>Yoga classes, live handpan, gongs and singing bowls. We come to your studio, hotel, office or home.</p>
+    <p>Yoga, breathing practices and live sound for rest, awareness and connection. We come to your studio, hotel, workplace or home.</p>
     <div class="go"><a class="btn" href="#contact">Write to us</a><a class="btn ghost" href="tel:+306936154112">Call +30 693 615 4112</a></div>
   </div>
   <div class="layer" id="why">
@@ -290,13 +292,13 @@ footer{padding:28px var(--gut) 110px;font-size:14px;color:var(--soft);display:fl
 
 <section class="sec" id="offer" data-bg><div class="wrap">
   <div class="intro"><div><p class="tag">What we offer</p><h2>Yoga, live music and <em>deep rest</em></h2></div>
-  <p>We bring the instruments and come to you. Sound journeys and meditation in English, Greek, Croatian or German; yoga in English or Croatian.</p></div>
+  <p>Every session is arranged on request: we bring the instruments and come to the place you choose. Sound journeys and meditation in English, Greek, Croatian or German; yoga in English or Croatian.</p></div>
   <div class="duo">
-    <figure><img width="933" height="1400" src="img/tea-yoga-studio.jpg" alt="Tea in tree pose in a studio, between two gongs" loading="lazy"><h3>Yoga classes with Tea</h3><p>Tea is a certified yoga teacher and teaches vinyasa and hatha yoga. Book her for a single class, a regular weekly class or private lessons.</p><a class="ask-link" href="#contact" data-what="Yoga class">Ask about this</a></figure>
+    <figure><img width="933" height="1400" src="img/tea-yoga-studio.jpg" alt="Tea in tree pose in a studio, between two gongs" loading="lazy"><h3>Yoga classes with Tea</h3><p>Tea is a certified yoga teacher offering hatha and vinyasa classes that bring together movement, breathing techniques and relaxation. Sessions can be adapted to participants’ experience and needs, with options for individual classes, regular weekly sessions and private lessons.</p><a class="ask-link" href="#contact" data-what="Yoga class">Ask about this</a></figure>
     <figure><img width="933" height="1400" src="img/christos-handpan.jpg" alt="Christos playing the handpan" loading="lazy"><h3>Yoga with live handpan</h3><p>Tea teaches, Christos plays. The music is live, so it follows the class: it builds when you move and softens when you rest.</p><a class="ask-link" href="#contact" data-what="Yoga with live handpan">Ask about this</a></figure>
   </div>
   <div class="trio">
-    <div><h3>Sound journeys</h3><p>About an hour of live gongs, singing bowls and handpan, for up to 20 people. We also guide meditation, yoga nidra, chakra balancing, inner child and shamanic journeys.</p><a class="ask-link" href="#contact" data-what="Sound journey">Ask about this</a></div>
+    <div><h3>Sound journeys</h3><p>About an hour of live sound with gongs, singing bowls, handpan and other acoustic instruments, inviting deep rest and a gentle turning of attention inward. Sessions are available for groups of up to 20 people.</p><p>We also offer guided meditation, yoga nidra, chakra-focused meditation, inner child journeys and shamanic journeys.</p><a class="ask-link" href="#contact" data-what="Sound journey">Ask about this</a></div>
     <div><h3>Private sessions</h3><p>Yoga, sound or both, for one person, a couple or a few friends, at your place.</p><a class="ask-link" href="#contact" data-what="Private session">Ask about this</a></div>
     <div><h3>Hotels, retreats and company events</h3><p>A morning class for your guests, a sound journey at sunset, or a quiet hour for a team that rarely gets one. We can add to your spa or wellness programme, or plan a three-day retreat with you.</p><a class="ask-link" href="#contact" data-what="Hotel, retreat or company event">Ask about this</a></div>
   </div>
@@ -308,18 +310,18 @@ footer{padding:28px var(--gut) 110px;font-size:14px;color:var(--soft);display:fl
   <div>
     <p class="tag">Sound journeys</p>
     <h2 style="margin-bottom:40px">Lie down and <em>listen</em></h2>
-    <p class="big">You close your eyes. We play live for about an hour. There is nothing to learn and nothing to do.</p>
+    <p class="big">Settle into a comfortable position, close your eyes and allow the sounds to unfold around you. There is nothing to achieve, simply time to rest, listen and notice your experience.</p>
     <p class="note">No experience needed. If you're pregnant, have a health condition or are sensitive to sound, tell us beforehand.</p>
-    <p class="howto">Tap the plate. Each tone field plays one note of an F low pygmy handpan.</p>
-    <div class="plays"><button class="btn" id="tour" type="button" aria-pressed="false">Play a one-minute journey</button><a class="ask-link" href="#contact" data-what="Sound journey">Book the full hour</a></div>
+    <p class="howto"><span><strong>Explore the handpan sounds.</strong> Tap the plate: each tone field plays one note of an F low pygmy handpan.</span></p>
+    <div class="plays"><button class="btn" id="tour" type="button" aria-pressed="false">Play a one-minute journey</button><a class="ask-link" href="#contact" data-what="Sound journey">Enquire about a sound journey</a></div>
   </div>
   <div id="plate-box" role="group" aria-label="A plate of sand that plays handpan notes"><canvas id="plate"></canvas></div>
 </div></section>
 
 <section class="sec field" data-bg style="--ph:url(img/bg-drum.jpg)"><div class="wrap athens">
   <div><p class="tag">New in Athens?</p><h2>So was <em>Tea</em></h2>
-  <p>Tea moved here from Croatia and knows what it's like to look for a class you can follow. Our classes and sound journeys can be held entirely in English, so nobody has to guess what comes next. Bring your colleagues, your neighbours or your language class.</p></div>
-  <img width="1400" height="933" src="img/tea-bowls.jpg" alt="Tea playing a row of coloured crystal singing bowls on the beach" loading="lazy">
+  <p>Tea moved to Athens from Croatia and knows how much it means to find a space where you feel welcome and understand the language. Our classes and sound journeys can be held entirely in English, offering an opportunity to slow down, connect with yourself and share an experience with others. Bring your friends, colleagues or community.</p></div>
+  <img width="1400" height="933" src="img/tea-snow.jpg" alt="Tea beside a gong in the snowy forest on Mount Parnitha" loading="lazy">
 </div></section>
 
 <section class="sec" id="studios" data-bg><div class="wrap studio">
@@ -334,8 +336,8 @@ footer{padding:28px var(--gut) 110px;font-size:14px;color:var(--soft);display:fl
 <section class="sec" id="who" data-bg style="padding-top:0;--ph:url(img/bg-bowl.jpg)"><div class="wrap">
   <p class="tag">Who we are</p><h2>Tea and Christos</h2>
   <div class="who">
-    <div><img width="932" height="1400" src="img/tea-bio.jpg" alt="Tea Kulaš on a stone wall by the sea" loading="lazy"><h3>Tea Kulaš</h3><p>Tea comes from Zadar, Croatia. She is a musicologist and a professional organ soloist. She has practised yoga since 2013 and got her teaching diploma in 2018. In 2019 she qualified as a Points of You coach, and in 2020 she went to sound therapy school, then kept learning in India and Nepal. She loves travelling and dancing, and believes the greatest virtue is respect for all forms of life.</p><a href="https://www.linkedin.com/in/tea-kulas/">Tea on LinkedIn</a></div>
-    <div><img width="1400" height="1400" src="img/christos-bio.jpg" alt="Christos Tolis sitting by the sea" loading="lazy" style="object-position:60% 30%"><h3>Christos Tolis</h3><p>Christos grew up and still lives in Athens. He is an engineer (NTUA), a filmmaker and a musician. He was usually found behind keyboards and synthesizers, until he got his first handpan in 2019 and everything changed. He loves to travel, dances tango and has an endless curiosity for physics and astronomy. He believes that to study the Universe is to study yourself.</p><a href="https://www.linkedin.com/in/christos-tolis-86740949/">Christos on LinkedIn</a></div>
+    <div><img width="932" height="1400" src="img/tea-bio.jpg" alt="Tea Kulaš on a stone wall by the sea" loading="lazy"><h3>Tea Kulaš</h3><p>Tea comes from Zadar, Croatia. She is a musicologist, professional concert organist and certified yoga teacher. She has practised yoga since 2013 and completed her teacher training in 2018. She qualified as a Points of You coach in 2019, undertook sound therapy training in 2020 and continued her learning in India. In 2024, she qualified as an NLP Practitioner. She loves travelling and dancing, and believes the greatest virtue is respect for all forms of life.</p><a href="https://www.linkedin.com/in/tea-kulas/">Tea on LinkedIn</a></div>
+    <div><img width="1400" height="1400" src="img/christos-bio.jpg" alt="Christos Tolis sitting by the sea" loading="lazy" style="object-position:60% 30%"><h3>Christos Tolis</h3><p>Christos grew up and still lives in Athens. He is an engineer (NTUA), a filmmaker and a musician, and recently completed an MARes in Hybrid Arts. He was usually found behind keyboards and synthesizers, until he got his first handpan in 2019 and everything changed. He loves to travel, dances tango and has an endless curiosity for physics and astronomy. He believes that to study the Universe is to study yourself.</p><a href="https://www.linkedin.com/in/christos-tolis-86740949/">Christos on LinkedIn</a></div>
   </div>
 </div></section>
 
